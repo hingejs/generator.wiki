@@ -10,24 +10,24 @@ For links to change the url use the custom element `<route-link>`
 The browser url will change to <http://localhost:9000/home> when clicked on.  This element will dispatch a custom window event that can be picked up.
 
 Attributes
-- data-title: <string> will set the document title
-- data-back: <boolean[true|false]> will this be used as a back/return button
-- data-link: <string> url to route
-- data-disabled: <boolean[true|false]> Disable the button from being clicked on
+- **data-title**: <string> will set the document title
+- **data-back**: <boolean[true|false]> will this be used as a back/return button
+- **data-link**: <string> url to route
+- **data-disabled**: <boolean[true|false]> Disable the button from being clicked on
 
 ### <route-display>
 This should be used to display html from a given template and style.  The `<template>` tag with the HTML to display is required.
 
 Attributes
-- data-transition-type: defaults to opacity
-- data-transition-start: defaults to 0
-- data-transition-end: defaults to 1
-- data-transition-enable: <boolean[true|false]> must be false to disable, can be omitted
+- **data-transition-type**: defaults to opacity
+- **data-transition-start**: defaults to 0
+- **data-transition-end**: defaults to 1
+- **data-transition-enable**: <boolean[true|false]> must be false to disable, can be omitted
 
 Methods
-- empty(): remove html from display
-- insertContent(content): content should be a string with a <template> and optional <style> tags with HTML and CSS
-- addElementToContent(element, position = 'beforeend'): uses insertAdjacentElement to insert an element to the display
+- **empty()**: remove html from display
+- **insertContent(content)**: content should be a string with a <template> and optional <style> tags with HTML and CSS
+- **addElementToContent(element, position = 'beforeend')**: uses insertAdjacentElement to insert an element to the display
 
 
 ### Routing Service
@@ -68,9 +68,9 @@ Router
 
 #### req variable
 
-- req.exit: pass a function to run when leaving this route,
-- req.params: a new Map() of parameters configured for the route,
-- req.search: returns new URLSearchParams(window.location.search) 
+- **req.exit**: pass a function to run when leaving this route,
+- **req.params**: a new Map() of parameters configured for the route,
+- **req.search**: returns new URLSearchParams(window.location.search) 
 
 #### Routing Path
 All routing paths are absolute but a parameter can be added with a colon :.
