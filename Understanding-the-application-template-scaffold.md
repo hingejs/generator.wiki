@@ -7,22 +7,22 @@ Lets understand the parts and what they are used for.
 ### Features
 Feature folders are the way we organize the pages.  Each feature has a .html and a .js page.  The structure of components and elements for a route are implemented here.  Essentially these are considered controllers that glue all the data and views together. 
 
-Elements
+### Elements
 Elements are part of the web component stack.  They should have little to **no** dependencies.  This must be highly reusable and flexible/configurable enough to be used for any number of projects.  Consider keeping them small as the purpose to to create HTML components similar to the standard HTML tags.
 
-Mix-ins
+### Mix-ins
 These are implemented functions that can be added to a class.  If multiple classes will need a function as it's own, then a mix-in would be preferred than a service.  The main use of these right now are for components.
 
 Related Links:
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#Mix-ins
 
-Components
+### Components
 Like elements, components are web component implementations that have dependencies on services and elements. UI interactions is suggested to be implemented here as well.  The option for a component to subscribe for its own data or be passed in from a controller is up to the developer. 
 
-Services
+### Services
 All/as much business logic should be implemented in these services.  Should not be tied to the UI.  Data retrieved from the backend and modeled for the front end.  Miscellaneous functions and features can also be put into a service.  Services can be used and shared across files to not repeat code.
 
-Build Process
+### Build Process
 This is the process that builds and packs all the files needed to run the app.  This helps to compress all the files for faster download times as well.
 
 ***
