@@ -41,7 +41,7 @@ element.firstChild.nodeValue = '<strong>value</strong>'
 element.textContent = '<strong>value</strong>'
 ```
 
-## Reusable Function
+### Reusable Function
 
 Feel free to use this solution to convert html to display as a safe string.
 
