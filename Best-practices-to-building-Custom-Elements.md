@@ -50,13 +50,13 @@ loadingModalComponent.open() // Facade to simplify actual code to open modal
 ```js
 const loadingModalComponent = document.querySelector('modal-loading')
 //code to close modal
-loadingModalComponent.modal.dataset.show = 'false'
-loadingModalComponent.modal.dataset.allowClose = 'false'
-loadingModalComponent.modal.dataset.position = 'center'
-loadingModalComponent.modal.dataset.allowScreenClick = 'false'
+loadingModalComponent.dataset.show = 'false'
+loadingModalComponent.dataset.allowClose = 'false'
+loadingModalComponent.dataset.position = 'center'
+loadingModalComponent.dataset.allowScreenClick = 'false'
 // code to open modal
-loadingModalComponent.modal.dataset.show = 'true'
-loadingModalComponent.modal.dataset.allowClose = 'false'
-loadingModalComponent.modal.dataset.position = 'center'
-loadingModalComponent.modal.dataset.allowScreenClick = 'false'
+loadingModalComponent.dataset.show = 'true'
+loadingModalComponent.dataset.allowClose = 'false'
+loadingModalComponent.dataset.position = 'center'
+loadingModalComponent.dataset.allowScreenClick = 'false'
 ```
