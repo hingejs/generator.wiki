@@ -40,6 +40,9 @@ import { Router } from '@hingejs/services'
 const RouteCtrl = async (req, next) => {
   const $routeDisplay = document.querySelector('route-display')
   await $routeDisplay.insertContent(HtmlCache.get('features/todo/home.html'))
+  req.exit(() => {
+    // remove if not needed
+  })
   next()
 }
 
