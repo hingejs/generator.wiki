@@ -32,4 +32,4 @@ This is the process that builds and packs all the files needed to run the app.  
 1. The pre build process will take all the HTML pages and cache them into a new Map() function.  This will allow the HTML to get presented to the user much faster than downloading them as needed.  With web components being registered before hand this is perfect to only render to the DOM what is needed, not use up memory or waiting for a fetch call.
 2. The next step will be for All JS files that include Services, Elements and Components to be tied to the main.js file so Webpack can bundle the files into one.
 3. The bundle process will include any asset files(Images etc.) and templates needed.  The dist/ folder will be created.
-4. One bundled the dist/ folder will have everything needed to deploy the application.
+4. Once bundled, the dist/ folder will have everything needed to deploy the application.
