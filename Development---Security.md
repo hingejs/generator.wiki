@@ -75,5 +75,6 @@ if there is a JSON object with values that want to be satanized, use the followi
 Use
 
 ```js
+const keyValues = [] || {}
 mapRecursive(keyValues, safeInnerHTML.bind(this))
 ```
