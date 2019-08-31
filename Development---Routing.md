@@ -1,11 +1,11 @@
 Routing is based on history API and does not use a hash fallback. Params and optional params are supported as well.
 ## How it works
-The `<route-link>` custom element is a way to create links that will update the `window.history` object to change the window url.  This action will be picked up by the `Router` service via a custom window event or the `popstate` when using the back and forward buttons.  Based on the url a function will be execute.  Within the function, `<route-display>` should be updated to with the html for that route.
+The `<h-route-link>` custom element is a way to create links that will update the `window.history` object to change the window url.  This action will be picked up by the `Router` service via a custom window event or the `popstate` when using the back and forward buttons.  Based on the url a function will be execute.  Within the function, `<h-route-display>` should be updated to with the html for that route.
 
-### <route-link>
-For links to change the url use the custom element `<route-link>`
+### <h-route-link>
+For links to change the url use the custom element `<h-route-link>`
 ```html
-<route-link data-route="home" data-title="Home Page">Home</route-link>
+<h-route-link data-route="home" data-title="Home Page">Home</h-route-link>
 ```
 The browser url will change to <http://localhost:9000/home> when clicked on.  This element will dispatch a custom window event that can be picked up.
 
@@ -15,7 +15,7 @@ Attributes
 - **data-link**: <string> url to route
 - **data-disabled**: <boolean[true|false]> Disable the button from being clicked on
 
-### <route-display>
+### <h-route-display>
 This should be used to display html from a given template and style.  The `<template>` tag with the HTML to display is required.
 
 Attributes
@@ -38,7 +38,7 @@ The routing service manages what to do when a route event is triggered. Route pa
 import { Router } from '@hingejs/services'
 
 const RouteCtrl = async (req, next) => {
-  const $routeDisplay = document.querySelector('route-display')
+  const $routeDisplay = document.querySelector('h-route-display')
   await $routeDisplay.insertContent(HtmlCache.get('features/todo/home.html'))
   req.exit(async () => {
     // remove if not needed
