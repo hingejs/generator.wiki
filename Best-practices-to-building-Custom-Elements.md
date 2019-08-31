@@ -41,14 +41,14 @@ Encapsulating implementation details once can help manage the code.
 
 **Do This**
 ```js
-const loadingModalComponent = document.querySelector('modal-loading')
+const loadingModalComponent = document.querySelector('h-modal-loading')
 loadingModalComponent.close() // Facade to simplify actual code to close modal
 loadingModalComponent.open() // Facade to simplify actual code to open modal
 ```
 
 **Not this**
 ```js
-const loadingModalComponent = document.querySelector('modal-loading')
+const loadingModalComponent = document.querySelector('h-modal-loading')
 //code to close modal
 loadingModalComponent.dataset.show = 'false'
 loadingModalComponent.dataset.allowClose = 'false'
