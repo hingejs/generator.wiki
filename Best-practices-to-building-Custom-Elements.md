@@ -33,7 +33,7 @@ The idea of dropping in a single file into your web application and being able t
 
 ## Use Custom Events
 
-Custom events can be a powerful feature for a developer to use `addEventListener`.  This should be limited to user interactions.  E.G. - A close event can be emitted if a user clicks on the close button.
+Custom events can be a powerful feature for a developer to use `addEventListener`.  This should be limited to user interactions.  E.G. - A close event can be emitted if a user clicks on the close button.  In a form component two events can be emitted when a user tries to submit.  One for error and one for success.
 
 ```js
 element.dispatchEvent(new CustomEvent('modal-close', { detail: eventName }))
