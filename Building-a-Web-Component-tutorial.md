@@ -1,4 +1,4 @@
-# Building a web component
+# Building a web component/ custom element
 
 Reading this might help before hand
 
