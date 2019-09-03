@@ -71,10 +71,19 @@ process.on('SIGINT', () => {
 })
 ```
 
-For a dependency less solution to use process variables
+For a dependency less solution that uses process arguments
 
 > This is the default solution used
 
+#### Package.json
+
+```js
+"scripts": {
+  "start": "node serve.js --port=9000"
+},
+```
+
+#### index.js or serve.js
 ```js
 #!/usr/bin/env node
 
