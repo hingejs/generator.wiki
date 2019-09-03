@@ -31,6 +31,13 @@ Use `data-*` attributes since they are custom anyways.  Updating an attribute sh
 ## HTML and CSS
 The idea of dropping in a single file into your web application and being able to use a new custom HTML element is very ideal. It is recommended to have all HTML and CSS included with the custom element implementation in just one JS file.  Use CSS variables if using shadow dom to allow developers to adjust the element look and feel.  Try to utilize CSS animations or solutions that are not always JavaScript base.
 
+## Use Custom Events
+
+Custom events can be a powerful feature for a developer to use `addEventListener`.  This should be limited to user interactions.  E.G. - A close event can be emitted if a user clicks on the close button.
+
+```js
+element.dispatchEvent(new CustomEvent('modal-close', { detail: eventName }))
+```
 
 ## Use the Facade pattern
 
