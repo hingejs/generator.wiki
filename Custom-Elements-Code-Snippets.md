@@ -65,6 +65,7 @@ Being able to select slot items will be important.
 </h-tabs>
 ```
 
+Html for _generateTemplate()
 ```html
 <div class="tab-navigation">
   <slot id="tabSlot" name="navigation"></slot>
