@@ -2,8 +2,6 @@
 
 While this is not required, it can be suggested to use `data-*` for `observedAttributes()`.  While you can use any attribute name of your choosing, try sticking to using HTML standards.
 
-**Example**
-
 ```js
 static get observedAttributes() {
   return ['data-selected']
@@ -90,3 +88,23 @@ constructor() {
     })
 }
 ```
+
+## Reason to use disconnectedCallback()
+
+If you have attached an event listener to the window/document or element outside of the scope of the custom element, such as a tool-tip, you must remove the event listener.  You must reference the function in order for the remove to be done correctly
+
+> Note that any events you attached within the custom element does not need to be removed because when the element is removed from the DOM, so are the event listeners attached
+
+```
+constructor() {
+    super()
+    this._isActivatedBind = this._isActivated.bind(this)
+  }
+
+  connectedCallback() {
+    window.addEventListener('focus', this._isActivatedBind)
+  }
+
+  disconnectedCallback() {
+    window.removeEventListener('focus', this._isActivatedBind)
+  }
