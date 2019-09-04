@@ -51,3 +51,41 @@ findCSSSelectorText(element, selector) {
   }
 
 ```
+
+## Get slot elements
+
+Being able to select slot items will be important.
+
+```html
+ <h-tabs>
+    <button slot="navigation">Tab1</button>
+    <button slot="navigation">Tab2</button>
+    <section>Tab 1</section>
+    <section>Tab 2</section>
+</h-tabs>
+```
+
+```html
+<div class="tab-navigation">
+  <slot id="tabSlot" name="navigation"></slot>
+</div>
+<div id="tabPanel" class="tab-panel">
+  <slot id="panelSlot"></slot>
+</div>
+```
+
+```js
+constructor() {
+    super()
+    const shadowRoot = this.attachShadow({ mode: 'open' })
+    shadowRoot.appendChild(this._generateTemplate().content.cloneNode(true))
+    this.$tabSlot = this.shadowRoot.querySelector('#tabSlot')
+    this.$panelSlot = this.shadowRoot.querySelector('#panelSlot')
+   
+    this.$tabSlot.addEventListener('slotchange', () => {
+      this.$tabs = this.$tabSlot.assignedNodes({ flatten: true })
+      this.$panels = this.$panelSlot.assignedNodes({ flatten: true })
+        .filter(el => el.nodeType === Node.ELEMENT_NODE)
+    })
+}
+```
