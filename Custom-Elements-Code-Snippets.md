@@ -151,3 +151,30 @@ connectedCallback() {
   this._generateTemplate()
 }
 ```
+
+## check if a custom element is defined
+
+```js
+customElements.whenDefined('my-custom-eleemnt').then(() => {
+   ...
+})
+```
+
+If you want to check all custom elements are defined
+
+> this solution will be improved since the event dispatched is not sufficient 
+
+```js
+(async () => { 
+    const undefinedElements = document.querySelectorAll(':not(:defined)');
+
+    const promises = [...undefinedElements].map(
+      elem => customElements.whenDefined(elem.localName)
+    );
+
+    // Wait for all the children to be upgraded, 
+    // then remove the placeholder.
+    await Promise.all(promises);                            
+    window.dispatchEvent(new CustomEvent('customElementsDefined'))
+})()
+```
