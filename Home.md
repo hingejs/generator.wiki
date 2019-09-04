@@ -28,9 +28,9 @@ Once that is done understand some good patterns around building one.
 
 - https://github.com/hingejs/generator/wiki/Best-practices-to-building-Custom-Elements
 
-Advance tips
+Custom Element Code Snippets
 
--
+- https://github.com/hingejs/generator/wiki/Custom-Elements-Code-Snippets
 
 #### Understanding HingeJS
 
