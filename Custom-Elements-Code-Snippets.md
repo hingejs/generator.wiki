@@ -1,3 +1,8 @@
+
+
+***
+
+
 ## For Attributes use data-*
 
 While this is not required, it can be suggested to use `data-*` for `observedAttributes()`.  While you can use any attribute name of your choosing, try sticking to using HTML standards.
@@ -95,7 +100,7 @@ If you have attached an event listener to the window/document or element outside
 
 > Note that any events you attached within the custom element does not need to be removed because when the element is removed from the DOM, so are the event listeners attached
 
-```
+```js
 constructor() {
     super()
     this._isActivatedBind = this._isActivated.bind(this)
@@ -108,3 +113,35 @@ constructor() {
   disconnectedCallback() {
     window.removeEventListener('focus', this._isActivatedBind)
   }
+```
+
+## Need a UUID
+
+```js
+const uuid = new Date().getTime().toString(36) + performance.now().toString().replace(/[^0-9]/g, '')
+```
+
+## Adding CSS once for non-shadow DOM Elements
+
+```js
+_insertStyle() {
+    const style = `
+    <style type="text/css" id="${name}-style">
+      ${name} p {
+        border: 1px solid var(--${name}-border-color, #111);
+        border-radius: 2px;
+        display: flex;
+        justify-content: space-between;
+      }
+    </style>`
+    const elem = document.head || this.parentElement || this
+    if (!elem.querySelector('#${name}-style')) {
+      elem.insertAdjacentHTML('afterbegin', style)
+    }
+  }
+
+connectedCallback() {
+  this._insertStyle()
+  this._generateTemplate()
+}
+```
