@@ -1,4 +1,10 @@
-- [create an anchor](#anchors-in-markdown)
+- [For Attributes use data-*](#for-attributes-use-data-)
+- [Updating CSS Variables](#updating-css-variables)
+- [Get slot elements](#get-slot-elements)
+- [Reason to use disconnectedCallback()](#reason-to-use-disconnectedcallback)
+- [Need a UUID](#need-a-uuid)
+- [Adding CSS once for non-shadow DOM Elements](#adding-css-once-for-non-shadow-dom-elements)
+
 
 ***
 
