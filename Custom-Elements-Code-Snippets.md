@@ -4,6 +4,7 @@
 - [Reason to use disconnectedCallback()](#reason-to-use-disconnectedcallback)
 - [Need a UUID](#need-a-uuid)
 - [Adding CSS once for non-shadow DOM Elements](#adding-css-once-for-non-shadow-dom-elements)
+- [Check if a custom element is defined](#check-if-a-custom-element-is-defined)
 
 
 ***
@@ -152,7 +153,7 @@ connectedCallback() {
 }
 ```
 
-## check if a custom element is defined
+## Check if a custom element is defined
 
 ```js
 customElements.whenDefined('my-custom-eleemnt').then(() => {
