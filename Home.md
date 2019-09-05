@@ -18,7 +18,8 @@ Hingejs is a web component based library that aims to create reusable custom ele
 
 #### Learn to Build Custom Elements
 
-Reasons to use Custom elements - https://github.com/hingejs/generator/wiki/Why-Custom-Elements
+Reasons to use Custom elements 
+- https://github.com/hingejs/generator/wiki/Why-Custom-Elements
 
 If you are a web developer then getting started is just a matter of learning how to build custom elements.
 
