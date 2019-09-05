@@ -24,6 +24,10 @@ If you are a web developer then getting started is just a matter of learning how
 
 - https://github.com/hingejs/generator/wiki/Building-a-Web-Component-tutorial
 
+Great book on web components
+
+- https://www.manning.com/books/web-components-in-action
+
 Once that is done understand some good patterns around building one.
 
 - https://github.com/hingejs/generator/wiki/Best-practices-to-building-Custom-Elements
