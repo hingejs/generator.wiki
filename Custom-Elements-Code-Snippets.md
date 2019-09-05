@@ -155,8 +155,17 @@ connectedCallback() {
 
 ## Check if a custom element is defined
 
+- https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry
+
 ```js
-customElements.whenDefined('my-custom-eleemnt').then(() => {
+if(window.customElements.get('my-custom-eleemnt')) {
+  ...
+}
+```
+
+Promise based
+```js
+window.customElements.whenDefined('my-custom-eleemnt').then(() => {
    ...
 })
 ```
@@ -170,7 +179,7 @@ If you want to check all custom elements are defined
     const undefinedElements = document.querySelectorAll(':not(:defined)');
 
     const promises = [...undefinedElements].map(
-      elem => customElements.whenDefined(elem.localName)
+      elem => window.customElements.whenDefined(elem.localName)
     );
 
     // Wait for all the children to be upgraded, 
