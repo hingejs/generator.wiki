@@ -18,3 +18,10 @@ Use vanilla JS solutions that have been around for many years to now combine the
 
 Testing custom elements would follow the same process to unit test an `<input />` tag or `<p>` tag.
 
+## More on Longevity
+
+From the beginning the <input> tag has been a staple on HTML development.  It has allowed developers to accept user input but was limited to button, checkbox, file, hidden, image, password, radio, submit, text.  There had been no updates to this feature that was used from the 20th century. This tag had not been updated until November of 2016 when HTML5 was first introduced.  What happened, more types were added; color, date, email, month, number, range, search, tel, and time.  This 15+ year old tag had been updated with some new features without removing old ones that were being used by billions of websites.
+
+Before <input type="date" /> was introduced, developers had to create date pickers using CSS/HTML/JS and saving the results into a hidden input field to then have the form be saved to the server.  It just made more sense to update the native feature than to continue to try to improve the hundreds of date picker options.
+
+What does this have to do with web-components?  A tag you create natively to the browser/spec is likely to have long term support than a framework or process that is not native to the browser/spec.  Not only that but upgrades can be made to these components in the future to support the next trend or updates to the spec.  It can be as simple as a attribute change to implement a needed feature.  Once built it technically should work for a very long time and can be implemented in any project or framework you choose.
