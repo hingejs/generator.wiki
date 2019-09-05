@@ -28,6 +28,10 @@ Once that is done understand some good patterns around building one.
 
 - https://github.com/hingejs/generator/wiki/Best-practices-to-building-Custom-Elements
 
+Understanding the shadow DOM
+
+- https://developers.google.com/web/fundamentals/web-components/shadowdom
+
 Custom Element Code Snippets
 
 - https://github.com/hingejs/generator/wiki/Custom-Elements-Code-Snippets
