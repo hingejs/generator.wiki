@@ -2,7 +2,7 @@ Routing is based on history API and does not use a hash fallback. Params and opt
 
 ## Router Service
 
-It depends on the use of History API (`window.history.pushState`).
+It depends on the use of History API (`window.history.pushState`).  This `Router` class service is a `singleton` and will always reference the same instance.
 
 This service looks for either a `url-change` or a `popstate` event dispatched by the window.  The `url-change` is a custom event.    Add a `Router.defaultPath(path, ...callbacks)` and set other paths as needed with `Router.setPath(path, ...callbacks)`.
 
