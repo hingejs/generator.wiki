@@ -172,19 +172,13 @@ window.customElements.whenDefined('my-custom-eleemnt').then(() => {
 
 If you want to check all custom elements are defined
 
-> this solution will be improved since the event dispatched is not sufficient 
+> Note that is one is not defined, the promise will never resolve
 
 ```js
-(async () => { 
-    const undefinedElements = document.querySelectorAll(':not(:defined)');
-
-    const promises = [...undefinedElements].map(
-      elem => window.customElements.whenDefined(elem.localName)
-    );
-
-    // Wait for all the children to be upgraded, 
-    // then remove the placeholder.
-    await Promise.all(promises);                            
-    window.dispatchEvent(new CustomEvent('customElementsDefined'))
-})()
+function customElementsDefined() {
+  const undefinedElements = document.querySelectorAll(':not(:defined)')
+  return Promise.all([...undefinedElements].map(
+    elem => window.customElements.whenDefined(elem.localName)
+  ))
+}
 ```
