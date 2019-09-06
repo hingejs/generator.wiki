@@ -181,4 +181,8 @@ function customElementsDefined() {
     elem => window.customElements.whenDefined(elem.localName)
   ))
 }
+
+// use
+await customElementsDefined()
+// all elements Defined
 ```
