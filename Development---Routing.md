@@ -141,7 +141,7 @@ const RouteCtrl = async (req, next) => {
   const $routeDisplay = document.querySelector('h-route-display')
   await $routeDisplay.insertContent(HtmlCache.get('features/todo/home.html'))
   const newElement = document.createElement('my-tag')
-   await $routeDisplay.addElementToContent(newElement)
+  await $routeDisplay.addElementToContent(newElement)
   next()
 }
 
