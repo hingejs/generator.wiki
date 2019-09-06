@@ -10,6 +10,7 @@ The Router service is not dependent on the components `<h-route-link>` or `<h-ro
 
 **Samples**
 ```js
+import { HtmlCache } from 'services'
 import { Router } from '@hingejs/services'
 
 const RouteCtrl = async (req, next) => {
@@ -45,9 +46,9 @@ Router
 
 | property |  Description |
 |:---------:|:---------:|
-| req.exit([function]) | execute a function to run when leaving the route path |
-| req.params.get([key]) | a new Map() of parameters configured from the route path |
-| req.search.get([key]) | returns new URLSearchParams(window.location.search) |
+| req.exit(function) | execute a function to run when leaving the route path |
+| req.params.get(key) | a new Map() of parameters configured from the route path |
+| req.search.get(key) | returns new URLSearchParams(window.location.search) |
 
 ### Routing Path
 All routing paths are absolute but a parameter can be added with a colon `:`.
@@ -72,7 +73,12 @@ const homeController = (req, next) => {
 }
 ```
 
+### How to use
+
+The idea here is that the route controller will link services and views when executed.  It is up to the developer to know what HTML to display and what services are needed to populate the view.  Below are details about how to change the url path with a custom element and how to display content using a custom element from the controller.
+
 ## Routing Custom Elements
+
 The `<h-route-link>` custom element is a way to create links that will update the `window.history` object to change the window url.  This action will be picked up by the `Router` service via a custom window event (`url change`) or the `popstate` when using the back and forward buttons.  Based on the url a function will be execute.  Within the function, `<h-route-display>` should be updated to with the html for that route.
 
 ## `<h-route-link>`
@@ -89,23 +95,52 @@ The browser url will change to <http://localhost:9000/home> when clicked on.  Th
 | Attribute  | value | Description |
 |:---------:|:---------:|:---------:|
 | data-title | string | will set the document title |
-| data-back | boolean[true|false] |will this be used as a back/return button |
+| data-back | boolean[true or false] | will this be used as a back/return button |
 | data-link | string | url to route |
-| data-disabled | boolean[true|false] | Disable the button from being clicked on |
+| data-disabled | boolean[true or false] | Disable the button from being clicked on |
 
 > Note attribute values are always a string value
 
-### <h-route-display>
+## `<h-route-display>`
 This should be used to display html from a given template and style.  The `<template>` tag with the HTML to display is required.
 
-Attributes
-- **data-transition-type**: defaults to opacity
-- **data-transition-start**: defaults to 0
-- **data-transition-end**: defaults to 1
-- **data-transition-enable**: <boolean[true|false]> must be false to disable, can be omitted
+**Attributes**
+| Attribute  | value | Description |
+|:---------:|:---------:|:---------:|
+| data-transition-type | defaults to opacity | pass in a CSS transition type to animate display changes |
+| data-transition-start | defaults to 0 | start time based on CSS transitions |
+| data-transition-end | defaults to 1 | end time based on CSS transitions |
+| data-transition-enable | boolean[true or false] | must be false to disable, can be omitted |
 
-Methods
-- **empty()**: remove html from display
-- **insertContent(content)**: content should be a string with a <template> and optional <style> tags with HTML and CSS
-- **addElementToContent(element, position = 'beforeend')**: uses insertAdjacentElement to insert an element to the display
+**Methods**
+| Method  | Description |
+|:---------:|:---------:|
+| empty() | remove html from display |
+| insertContent(content) | content should be a string with a <template> and optional <style> tags with HTML and CSS |
+|addElementToContent(element, position = 'beforeend') | uses insertAdjacentElement to insert an element to the display |
 
+**Samples**
+
+```html
+// HTML for features/todo/home.html
+<template>
+  <p>I am a todo page</p>
+</template>
+<style>
+  p { color: red }
+</style>
+```
+
+```js
+import { HtmlCache } from 'services'
+import { Router } from '@hingejs/services'
+
+const RouteCtrl = async (req, next) => {
+  const $routeDisplay = document.querySelector('h-route-display')
+  await $routeDisplay.insertContent(HtmlCache.get('features/todo/home.html'))
+  next()
+}
+
+Router
+  .setPath('todo/home', RouteCtrl)
+```
