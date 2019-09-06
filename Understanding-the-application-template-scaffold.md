@@ -33,3 +33,44 @@ This is the process that builds and packs all the files needed to run the app.  
 2. The next step will be for All JS files that include Services, Elements and Components to be tied to the main.js file so Webpack can bundle the files into one.
 3. The bundle process will include any asset files(Images etc.) and templates needed.  The dist/ folder will be created.
 4. Once bundled, the dist/ folder will have everything needed to deploy the application.
+
+## Folder purpose
+
+### /assets
+This is where images, documents etc. will go and be referenced. The folder assets can be found in the root directory.
+
+### /dist
+
+This is a generated folder by `webpack` that will bundle all the files in the `/src` folder for release.  
+
+### /src
+
+This is where all the source code goes
+
+### /src/components
+
+All project specific custom elements will go here.  They have dependencies that are tied to the project. Make sure it is referenced in the folders `index.js`
+
+### /src/css
+
+CSS files can be placed and organized here
+
+### /src/elements
+
+custom made elements that are dependency free can go here.  You can drag and drop the files here or build your own.  Make sure it is referenced in the folders `index.js`
+
+### /src/features
+
+Route controller logic and the html for that page should be here.  If you do not need to use routing, then consider just editing the `/src/index.html` page and updating the `/src/main.js` file.
+
+### /src/services
+
+All business logic should be contained in these services.  Fetch calls, modeling data for the view, etc.  Make sure it is referenced in the folders `index.js`
+
+### /src/templates
+
+If a component has a lot of html that you do not want to maintain in the component file, consider putting the HTML here in its own file and referencing it with the `HTMLCache` service.  These are not feature pages so putting the HTML in a `<template>` tag is not supported or required. You are not limited as the `HTMLCache` service only returns the HTML as a string.  
+
+
+
+
