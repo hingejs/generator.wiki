@@ -71,6 +71,7 @@ All business logic should be contained in these services.  Fetch calls, modeling
 
 If a component has a lot of html that you do not want to maintain in the component file, consider putting the HTML here in its own file and referencing it with the `HTMLCache` service.  These are not feature pages so putting the HTML in a `<template>` tag is not supported or required. You are not limited as the `HTMLCache` service only returns the HTML as a string.  
 
+### /test
 
-
+All unit testing is done here for components, elements and services.  Uses Karma with Mocha/Chai/Sinon
 
