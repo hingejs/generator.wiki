@@ -105,6 +105,7 @@ The browser url will change to <http://localhost:9000/home> when clicked on.  Th
 This should be used to display html from a given template and style.  The `<template>` tag with the HTML to display is required.
 
 **Attributes**
+
 | Attribute  | value | Description |
 |:---------:|:---------:|:---------:|
 | data-transition-type | defaults to opacity | pass in a CSS transition type to animate display changes |
@@ -113,6 +114,7 @@ This should be used to display html from a given template and style.  The `<temp
 | data-transition-enable | boolean[true or false] | must be false to disable, can be omitted |
 
 **Methods**
+
 | Method  | Description |
 |:---------:|:---------:|
 | empty() | remove html from display |
