@@ -45,9 +45,9 @@ Router
 
 | property |  Description |
 |:---------:|:---------:|
-| req.exit(<function> | execute a function to run when leaving the route path |
-| req.params.get(<key>) | a new Map() of parameters configured from the route path |
-| req.search.get(<key>) | returns new URLSearchParams(window.location.search) |
+| req.exit([function]) | execute a function to run when leaving the route path |
+| req.params.get([key]) | a new Map() of parameters configured from the route path |
+| req.search.get([key]) | returns new URLSearchParams(window.location.search) |
 
 ### Routing Path
 All routing paths are absolute but a parameter can be added with a colon `:`.
@@ -88,10 +88,10 @@ The browser url will change to <http://localhost:9000/home> when clicked on.  Th
 
 | Attribute  | value | Description |
 |:---------:|:---------:|:---------:|
-| data-title | <string> | will set the document title |
-| data-back | <boolean[true|false]> |will this be used as a back/return button |
-| data-link | <string> | url to route |
-| data-disabled | <boolean[true|false]> | Disable the button from being clicked on |
+| data-title | string | will set the document title |
+| data-back | boolean[true|false] |will this be used as a back/return button |
+| data-link | string | url to route |
+| data-disabled | boolean[true|false] | Disable the button from being clicked on |
 
 > Note attribute values are always a string value
 
