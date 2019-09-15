@@ -69,7 +69,7 @@ All business logic should be contained in these services.  Fetch calls, modeling
 
 ### /src/templates
 
-If a component has a lot of html that you do not want to maintain in the component file, consider putting the HTML here in its own file and referencing it with the `HTMLCache` service.  These are not feature pages so putting the HTML in a `<template>` tag is not supported or required. You are not limited as the `HTMLCache` service only returns the HTML as a string.  
+If a component has a lot of html that you do not want to maintain in the component file, consider putting the HTML here in its own file and referencing it with the `HTML-loader` webpack service.  These are not feature pages so putting the HTML in a `<template>` tag is not supported or required. You are not limited as the `HTML-loader` service only returns the HTML as a string.  
 
 ### /test
 
