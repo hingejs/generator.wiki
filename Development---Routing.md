@@ -10,12 +10,12 @@ The Router service is not dependent on the components `<h-route-link>` or `<h-ro
 
 **Samples**
 ```js
-import { HtmlCache } from 'services'
 import { Router } from '@hingejs/services'
+import HTML from 'features/todo/home.html'
 
 const RouteCtrl = async (req, next) => {
   const $routeDisplay = document.querySelector('h-route-display')
-  await $routeDisplay.insertContent(HtmlCache.get('features/todo/home.html'))
+  await $routeDisplay.insertContent(HTML)
   req.exit(async () => {
     // remove if not needed
   })
@@ -134,12 +134,12 @@ This should be used to display html from a given template and style.  The `<temp
 ```
 
 ```js
-import { HtmlCache } from 'services'
 import { Router } from '@hingejs/services'
+import HTML from 'features/todo/home.html'
 
 const RouteCtrl = async (req, next) => {
   const $routeDisplay = document.querySelector('h-route-display')
-  await $routeDisplay.insertContent(HtmlCache.get('features/todo/home.html'))
+  await $routeDisplay.insertContent(HTML)
   const newElement = document.createElement('my-tag')
   await $routeDisplay.addElementToContent(newElement)
   next()
