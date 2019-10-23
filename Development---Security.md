@@ -47,7 +47,7 @@ Feel free to use this solution to convert html to display as a safe string.
 
 ```js
 function safeInnerHTML(html = '') {
-  return String(input)
+  return String(html)
       .replace(/&(?=[^amp;|lt;|gt;|quot;|#])/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
