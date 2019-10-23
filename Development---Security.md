@@ -47,12 +47,13 @@ Feel free to use this solution to convert html to display as a safe string.
 
 ```js
 function safeInnerHTML(html = '') {
-  return html.toString().replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-    .replace(/\//g, '&#x2F;')
+  return String(input)
+      .replace(/&(?=[^amp;|lt;|gt;|quot;|#])/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/\//g, '&#x2F;')
 }
 ```
 
